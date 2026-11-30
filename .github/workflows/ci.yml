@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Build image
+        run: docker build -t paste-api:ci .
+
+      - name: Smoke test
+        run: |
+          docker run --detach --rm --name paste-api-ci \
+            --publish 127.0.0.1:18080:8080 paste-api:ci
+          trap 'docker stop paste-api-ci >/dev/null 2>&1 || true' EXIT
+
+          status=$(curl --fail --silent --show-error \
+            --retry 5 --retry-connrefused --retry-delay 1 --max-time 3 \
+            --output "$RUNNER_TEMP/health.json" --write-out '%{http_code}' \
+            http://127.0.0.1:18080/healthz)
+
+          test "$status" = 200
+          jq -e '.status == "ok"' "$RUNNER_TEMP/health.json"
+          printf 'HTTP %s\n' "$status"
