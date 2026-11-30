@@ -23,18 +23,29 @@ jobs:
 
       - name: Smoke test
         run: |
-          docker run --detach --rm --name paste-api-ci \
+          docker run --detach --name paste-api-ci \
             --publish 127.0.0.1:18080:8080 paste-api:ci
-          trap 'docker stop paste-api-ci >/dev/null 2>&1 || true' EXIT
+
+          cleanup() {
+            local result=$?
+            if [ "$result" -ne 0 ]; then
+              docker inspect --format 'status={{.State.Status}} exit={{.State.ExitCode}} error={{.State.Error}}' \
+                paste-api-ci || true
+              docker logs paste-api-ci || true
+            fi
+            docker rm -f paste-api-ci >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
 
           status=$(curl --fail --silent --show-error \
-            --retry 5 --retry-connrefused --retry-delay 1 --max-time 3 \
+            --retry 5 --retry-all-errors --retry-delay 1 --max-time 3 \
             --output "$RUNNER_TEMP/health.json" --write-out '%{http_code}' \
             http://127.0.0.1:18080/healthz)
 
           test "$status" = 200
           jq -e '.status == "ok"' "$RUNNER_TEMP/health.json"
           printf 'HTTP %s\n' "$status"
+
       - name: Publish image to GHCR
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
