@@ -2,6 +2,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: paste-api
+  labels:
+    app.kubernetes.io/part-of: paste-api
 spec:
   replicas: 1
   selector:
