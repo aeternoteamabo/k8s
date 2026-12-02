@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: paste-api
-          image: "ghcr.io/aeternoteamabo/k8s:sha-627eeea9f39ecc65e7b635fdb5bdb34d5a9a0cf2"
+          image: "ghcr.io/aeternoteamabo/k8s:sha-7abd78969af1ea3c8e53bd785ecde58e46fe9c54"
           ports:
             - name: http
               containerPort: 8080
