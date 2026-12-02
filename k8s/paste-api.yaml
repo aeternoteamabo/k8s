@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paste-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: paste-api
+  template:
+    metadata:
+      labels:
+        app: paste-api
+    spec:
+      containers:
+        - name: paste-api
+          image: "ghcr.io/aeternoteamabo/k8s:sha-627eeea9f39ecc65e7b635fdb5bdb34d5a9a0cf2"
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: paste-api
+spec:
+  selector:
+    app: paste-api
+  ports:
+    - port: 80
+      targetPort: http
