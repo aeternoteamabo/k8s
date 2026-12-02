@@ -13,7 +13,8 @@ permissions:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
-
+    outputs:
+      image: ${{ steps.publish.outputs.image }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -58,5 +59,46 @@ jobs:
 
           docker tag paste-api:ci "$IMAGE"
           docker push "$IMAGE"
-
+        printf 'image=%s\n' "$IMAGE" >> "$GITHUB_OUTPUT"
           printf 'Published image `%s`\n' "$IMAGE" >> "$GITHUB_STEP_SUMMARY"
+  update-manifest:
+    needs: build-and-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Commit deployed image
+        env:
+          IMAGE: ${{ needs.build-and-test.outputs.image }}
+        run: |
+          : "${IMAGE:?Publish step did not return an image}"
+
+          git fetch --no-tags origin refs/heads/main
+          if [[ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]]; then
+            printf 'main has advanced since this image was built.\n'
+            exit 0
+          fi
+
+          MANIFEST=k8s/paste-api.yaml
+          if [[ $(grep -cE '^[[:space:]]+image:' "$MANIFEST" || true) != 1 ]]; then
+            printf 'Expected exactly one image field in %s\n' "$MANIFEST" >&2
+            exit 1
+          fi
+
+          sed -i -E "s|^([[:space:]]+)image:.*$|\1image: \"$IMAGE\"|" "$MANIFEST"
+
+          if git diff --quiet -- "$MANIFEST"; then
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$MANIFEST"
+          git commit -m "Deploy paste-api ${GITHUB_SHA:0:12}"
+          git push origin HEAD:main
