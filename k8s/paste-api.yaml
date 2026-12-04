@@ -33,7 +33,7 @@ spec:
             - name: vault-auth
               mountPath: /var/run/secrets/vault
               readOnly: true
-          image: "ghcr.io/aeternoteamabo/k8s:sha-5b4cac61b12a5f039344dbf86559fb4a70dee349"
+          image: "ghcr.io/aeternoteamabo/k8s:sha-f132fdf46b2ab89a79cc30a9240d50e4fc88b340"
           ports:
             - name: http
               containerPort: 8080
