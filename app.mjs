@@ -43,6 +43,7 @@ async function createPaste(request, response) {
 async function handle(request, response) {
   const path = request.url.split('?')[0];
   if (request.method === 'GET' && path === '/healthz') {
+           response.setHeader('X-Rollback-Drill', 'v2');
     return json(response, 200, { status: 'ok' });
   }
   if (request.method === 'POST' && path === '/pastes') {
