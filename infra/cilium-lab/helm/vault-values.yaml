@@ -6,3 +6,5 @@ server:
     limits:
       cpu: "500m"
       memory: "768Mi"
+  authDelegator:
+    enabled: false
