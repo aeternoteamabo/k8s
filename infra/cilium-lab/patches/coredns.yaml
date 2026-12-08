@@ -1,0 +1,12 @@
+spec:
+  template:
+    spec:
+      containers:
+      - name: coredns
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "70Mi"
+          limits:
+            cpu: "500m"
+            memory: "170Mi"
