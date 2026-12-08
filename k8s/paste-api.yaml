@@ -40,7 +40,7 @@ spec:
             - name: vault-auth
               mountPath: /var/run/secrets/vault
               readOnly: true
-          image: "ghcr.io/aeternoteamabo/k8s:sha-1a65ea89295e2227126736d1dce1dd8e53dbeb20"
+          image: "ghcr.io/aeternoteamabo/k8s:sha-58719cc1a207e07e3de63dac4d9f7b1ff35562f8"
           resources:
             requests:
               cpu: 30m
