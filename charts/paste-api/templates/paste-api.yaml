@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paste-api
+  labels:
+    app.kubernetes.io/part-of: paste-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: paste-api
+  template:
+    metadata:
+      labels:
+        app: paste-api
+    spec:
+      serviceAccountName: paste-api
+      automountServiceAccountToken: false
+      volumes:
+        - name: vault-auth
+          projected:
+            sources:
+              - serviceAccountToken:
+                  audience: vault
+                  expirationSeconds: 600
+                  path: token
+      resources:
+        {{- toYaml .Values.resources | nindent 8 }}
+      containers:
+        - name: paste-api
+          env:
+            - name: VAULT_ADDR
+              value: http://vault.vault-lab.svc.cluster.local:8200
+          volumeMounts:
+            - name: vault-auth
+              mountPath: /var/run/secrets/vault
+              readOnly: true
+          image: {{ .Values.image | quote }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: paste-api
+spec:
+  selector:
+    app: paste-api
+  ports:
+    - port: 80
+      targetPort: http

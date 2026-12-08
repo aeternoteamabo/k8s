@@ -1,0 +1,8 @@
+image: ghcr.io/aeternoteamabo/k8s:sha-58719cc1a207e07e3de63dac4d9f7b1ff35562f8
+resources:
+  requests:
+    cpu: 30m
+    memory: 64Mi
+  limits:
+    cpu: 100m
+    memory: 128Mi

@@ -1,0 +1,5 @@
+apiVersion: v2
+name: paste-api
+description: Kubernetes chart for paste-api
+type: application
+version: 0.1.0
