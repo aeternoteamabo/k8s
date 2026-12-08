@@ -1,0 +1,10 @@
+spec:
+  containers:
+  - name: kube-scheduler
+    resources:
+      requests:
+        cpu: "100m"
+        memory: "96Mi"
+      limits:
+        cpu: "500m"
+        memory: "256Mi"
