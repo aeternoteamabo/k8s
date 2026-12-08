@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: paste-api
+  namespace: argocd
+spec:
+  project: paste-api
+  source:
+    repoURL: https://github.com/aeternoteamabo/k8s.git
+    targetRevision: main
+    path: charts/paste-api
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: app-lab
+  syncPolicy:
+    automated:
+      enabled: true
+      selfHeal: true
