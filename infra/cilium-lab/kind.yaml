@@ -1,0 +1,13 @@
+# Фрагмент для добавления в исходный конфиг Kind.
+kubeadmConfigPatches:
+  - |
+    apiVersion: kubelet.config.k8s.io/v1beta1
+    kind: KubeletConfiguration
+    kubeReserved:
+      cpu: "200m"
+      memory: "256Mi"
+    systemReserved:
+      cpu: "100m"
+      memory: "128Mi"
+    enforceNodeAllocatable:
+      - pods
