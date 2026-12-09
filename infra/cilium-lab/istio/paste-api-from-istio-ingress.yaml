@@ -1,0 +1,18 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: paste-api-from-istio-ingress
+  namespace: app-lab
+spec:
+  endpointSelector:
+    matchLabels:
+      app: paste-api
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            "k8s:io.kubernetes.pod.namespace": net-lab
+            "k8s:io.cilium.k8s.policy.serviceaccount": paste-ingress-istio
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP

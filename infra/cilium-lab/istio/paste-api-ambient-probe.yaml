@@ -1,0 +1,16 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: paste-api-ambient-probe
+  namespace: app-lab
+spec:
+  endpointSelector:
+    matchLabels:
+      app: paste-api
+  ingress:
+    - fromCIDR:
+        - "169.254.7.127/32"
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
