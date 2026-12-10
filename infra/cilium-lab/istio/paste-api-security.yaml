@@ -1,0 +1,30 @@
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: paste-api-strict
+  namespace: app-lab
+spec:
+  selector:
+    matchLabels:
+      app: paste-api
+  mtls:
+    mode: STRICT
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: paste-api-from-istio-gateway
+  namespace: app-lab
+spec:
+  selector:
+    matchLabels:
+      app: paste-api
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals:
+              - cluster.local/ns/net-lab/sa/paste-ingress-istio
+      to:
+        - operation:
+            ports: ["8080"]

@@ -4,7 +4,7 @@ metadata:
   name: paste-ingress
   namespace: net-lab
   annotations:
-    networking.istio.io/service-type: ClusterIP
+    networking.istio.io/service-type: NodePort
 spec:
   gatewayClassName: istio
   listeners:

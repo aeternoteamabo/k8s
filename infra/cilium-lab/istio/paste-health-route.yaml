@@ -13,6 +13,9 @@ spec:
           path:
             type: Exact
             value: /healthz
+        - path:
+            type: PathPrefix
+            value: /pastes
       backendRefs:
         - name: paste-api
           namespace: app-lab
