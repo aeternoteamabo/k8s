@@ -14,7 +14,5 @@ spec:
             "k8s:io.cilium.k8s.policy.serviceaccount": paste-ingress-istio
       toPorts:
         - ports:
-            - port: "8080"
-              protocol: TCP
             - port: "15008"
               protocol: TCP
