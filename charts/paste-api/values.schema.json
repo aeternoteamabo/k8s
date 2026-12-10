@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["image", "resources"],
+  "properties": {
+    "image": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "resources": {
+      "type": "object",
+      "required": ["requests", "limits"],
+      "properties": {
+        "requests": { "$ref": "#/definitions/cpuAndMemory" },
+        "limits": { "$ref": "#/definitions/cpuAndMemory" }
+      }
+    }
+  },
+  "definitions": {
+    "cpuAndMemory": {
+      "type": "object",
+      "required": ["cpu", "memory"],
+      "properties": {
+        "cpu": { "$ref": "#/definitions/resourceQuantity" },
+        "memory": { "$ref": "#/definitions/resourceQuantity" }
+      }
+    },
+    "resourceQuantity": {
+      "anyOf": [
+        { "type": "string", "pattern": "\\S" },
+        { "type": "number", "minimum": 0 }
+      ]
+    }
+  }
+}

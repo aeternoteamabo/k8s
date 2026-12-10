@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: paste-api
+spec:
+  selector:
+    app: paste-api
+  ports:
+    - port: 80
+      targetPort: http
