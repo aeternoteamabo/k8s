@@ -8,29 +8,36 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
-  build-and-test:
+  lint:
     runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install lint tools
+        run: |
+          bash ci/install-lint-tools.sh "$RUNNER_TEMP/lint-bin"
+          printf '%s\n' "$RUNNER_TEMP/lint-bin" >> "$GITHUB_PATH"
+
+      - name: Run lint checks
+        run: bash ci/lint.sh
+
+  build-and-test:
+    needs: lint
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     outputs:
       image: ${{ steps.publish.outputs.image }}
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-
-      - name: Set up Helm
-        uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
-        with:
-          version: 'v4.3.2'
-
-      - name: Validate Helm chart
-        run: |
-          helm lint charts/paste-api --strict --kube-version 1.36.4
-          helm template paste-api charts/paste-api \
-            --namespace app-lab --kube-version 1.36.4 \
-            > "$RUNNER_TEMP/paste-api.yaml"
 
       - name: Build image
         run: docker build -t paste-api:ci .
@@ -66,7 +73,7 @@ jobs:
           docker tag paste-api:ci "$IMAGE"
           docker push "$IMAGE"
           printf 'image=%s\n' "$IMAGE" >> "$GITHUB_OUTPUT"
-          printf 'Published image `%s`\n' "$IMAGE" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Published image %s\n' "\`$IMAGE\`" >> "$GITHUB_STEP_SUMMARY"
 
   update-manifest:
     needs: build-and-test

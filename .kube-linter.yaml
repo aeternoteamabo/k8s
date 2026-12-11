@@ -1,0 +1,6 @@
+checks:
+  doNotAutoAddDefaults: true
+  include:
+    - run-as-non-root
+    - unset-cpu-requirements
+    - unset-memory-requirements

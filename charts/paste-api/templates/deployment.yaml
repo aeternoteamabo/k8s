@@ -17,6 +17,8 @@ spec:
     spec:
       serviceAccountName: paste-api
       automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
       volumes:
         - name: vault-auth
           projected:
