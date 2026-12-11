@@ -50,15 +50,7 @@ jobs:
             docker rm -f paste-api-ci >/dev/null 2>&1 || true
           }
           trap cleanup EXIT
-
-          status=$(curl --fail --silent --show-error \
-            --retry 5 --retry-all-errors --retry-delay 1 --max-time 3 \
-            --output "$RUNNER_TEMP/health.json" --write-out '%{http_code}' \
-            http://127.0.0.1:18080/healthz)
-
-          test "$status" = 200
-          jq -e '.status == "ok"' "$RUNNER_TEMP/health.json"
-          printf 'HTTP %s\n' "$status"
+          bash tests/smoke.sh http://127.0.0.1:18080
 
       - name: Publish image to GHCR
         id: publish
