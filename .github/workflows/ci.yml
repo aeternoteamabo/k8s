@@ -73,7 +73,7 @@ jobs:
           exit-code: '1'
           ignore-unfixed: false
           vuln-type: os,library
-          severity: HIGH, CRITICAL
+          severity: 'HIGH,CRITICAL'
           scanners: vuln
 
       - name: Publish image to GHCR
