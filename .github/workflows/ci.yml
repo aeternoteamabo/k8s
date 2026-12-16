@@ -26,6 +26,12 @@ jobs:
       - name: Run lint checks
         run: bash ci/lint.sh
 
+      - name: Dependency Review
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+
   build-and-test:
     needs: lint
     runs-on: ubuntu-latest
@@ -67,7 +73,7 @@ jobs:
           exit-code: '1'
           ignore-unfixed: false
           vuln-type: os,library
-          severity: CRITICAL
+          severity: HIGH, CRITICAL
           scanners: vuln
 
       - name: Publish image to GHCR
