@@ -59,6 +59,17 @@ jobs:
           trap cleanup EXIT
           bash tests/smoke.sh http://127.0.0.1:18080
 
+      - name: Scan image with Trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: paste-api:ci
+          format: table
+          exit-code: '1'
+          ignore-unfixed: false
+          vuln-type: os,library
+          severity: CRITICAL
+          scanners: vuln
+
       - name: Publish image to GHCR
         id: publish
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
