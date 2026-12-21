@@ -44,6 +44,10 @@ updates:
 
     commit-message:
       prefix: "build(deps)"
+    ignore:
+      - dependency-name: "node"
+        update-types:
+          - "version-update:semver-major"
 
   # GitHub Actions
   - package-ecosystem: "github-actions"
