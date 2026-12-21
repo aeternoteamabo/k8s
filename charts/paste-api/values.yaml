@@ -1,4 +1,4 @@
-image: "ghcr.io/aeternoteamabo/k8s:sha-7160d419efae12fea9ecaadd12dfbc6fc0a9083c"
+image: "ghcr.io/aeternoteamabo/k8s:sha-756db0c8c9a2197acd70abd8923c756174eff327"
 resources:
   requests:
     cpu: 30m
