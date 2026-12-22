@@ -1,0 +1,10 @@
+# Exclude everything by default
+**
+
+# Node.js dependency manifests
+!package.json
+!package-lock.json
+
+# Application source code
+!app.mjs
+!db.mjs

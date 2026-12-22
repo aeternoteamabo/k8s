@@ -1,0 +1,62 @@
+# Node.js dependencies
+node_modules/
+.npm/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Private keys and credentials
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+.npmrc
+
+# Kubernetes credentials
+.kube/
+kubeconfig
+kubeconfig.*
+*.kubeconfig
+
+# HashiCorp Vault credentials
+.vault-token
+vault-token.txt
+vault-init.json
+vault-keys.json
+vault-unseal-keys*
+
+# Local secrets
+secrets/
+*.secret.yaml
+*.secret.yml
+
+# Database backups
+*.dump
+*.sql.gz
+*.sql.bak
+/backups/
+/dumps/
+
+# Logs
+*.log
+logs/
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# Local development tools
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
