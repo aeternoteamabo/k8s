@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "test-secret-detection"
+description = "Synthetic secret detection test"
+regex = '''TEST_SECRET_[0-9]{10}'''
