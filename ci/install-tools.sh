@@ -1,9 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-bin_dir=${1:?Pass the directory where lint tools should be installed}
+tool_group=${1:?Pass the tool group: lint or security}
+bin_dir=${2:?Pass the installation directory}
+
+case "$tool_group" in
+  lint|security) ;;
+  *)
+    printf 'Unknown tool group: %s\n' "$tool_group" >&2
+    exit 1
+    ;;
+esac
+
 if [[ $(uname -s) != Linux || $(uname -m) != x86_64 ]]; then
-  printf 'The lint tool installer requires Linux x86_64.\n' >&2
+  printf 'The tool installer requires Linux x86_64.\n' >&2
   exit 1
 fi
 
@@ -28,6 +38,13 @@ install_tool() {
   fi
   install -m 0755 -- "$binary" "$bin_dir/$name"
 }
+
+if [[ $tool_group == security ]]; then
+  install_tool gitleaks \
+    https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
+    551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb gitleaks
+  exit 0
+fi
 
 install_tool actionlint \
   https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz \
