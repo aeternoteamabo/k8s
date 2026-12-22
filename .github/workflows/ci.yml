@@ -90,7 +90,7 @@ jobs:
           trap cleanup EXIT
           bash tests/smoke.sh http://127.0.0.1:18080
 
-      - name: Scan image with Trivy
+      - name: Scan image for vulnerabilities
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: paste-api:ci
@@ -101,6 +101,16 @@ jobs:
           severity: 'HIGH,CRITICAL'
           scanners: vuln
           trivyignores: '.trivyignore.yaml'
+
+      - name: Scan image for secrets
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: paste-api:ci
+          format: table
+          exit-code: '1'
+          scanners: secret
+          severity: 'UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL'
+          skip-setup-trivy: true
 
       - name: Publish image to GHCR
         id: publish
