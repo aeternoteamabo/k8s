@@ -76,6 +76,7 @@ jobs:
           vuln-type: os,library
           severity: 'HIGH,CRITICAL'
           scanners: vuln
+          trivyignores: '.trivyignore.yaml'
 
       - name: Publish image to GHCR
         id: publish

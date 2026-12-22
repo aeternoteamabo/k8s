@@ -1,0 +1,11 @@
+vulnerabilities:
+  - id: CVE-2026-146838
+    purls:
+      - "pkg:deb/debian/libc6"
+    statement: >-
+      Temporary risk acceptance for glibc in Debian 13
+      Distroless runtime. No fixed Debian Trixie package
+      available at the time of review. Application uses
+      en-US locale. Exploitability has not been established.
+      Reassess when a patched base image becomes available.
+    expired_at: 2027-01-05
