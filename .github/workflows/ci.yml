@@ -21,7 +21,7 @@ jobs:
 
       - name: Install lint tools
         run: |
-          bash ci/install-lint-tools.sh "$RUNNER_TEMP/lint-bin"
+          bash ci/install-tools.sh lint "$RUNNER_TEMP/lint-bin"
           printf '%s\n' "$RUNNER_TEMP/lint-bin" >> "$GITHUB_PATH"
 
       - name: Run lint checks
@@ -33,8 +33,32 @@ jobs:
         with:
           fail-on-severity: high
 
+  secret-scan:
+    if: github.event_name != 'push' || github.actor != 'aeternoteamabo-gitops-bot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install Gitleaks
+        run: bash ci/install-tools.sh security "$RUNNER_TEMP/security-bin"
+
+      - name: Scan Git history for secrets
+        run: |
+          "$RUNNER_TEMP/security-bin/gitleaks" git \
+            --log-opts="HEAD" \
+            --redact=100 \
+            --no-banner \
+            .
+
   build-and-test:
-    needs: lint
+    needs: [lint, secret-scan]
     runs-on: ubuntu-latest
     permissions:
       contents: read
