@@ -1,3 +1,24 @@
+# Kubernetes service networking
+kubeProxyReplacement: true
+
+# IP address management
+ipam:
+  mode: kubernetes
+
+# Gateway API and L7 proxy
+gatewayAPI:
+  enabled: true
+
+l7Proxy: true
+
+# Istio Ambient compatibility
+cni:
+  exclusive: false
+
+socketLB:
+  hostNamespaceOnly: true
+
+# Cilium Agent
 resources:
   requests:
     cpu: "100m"
@@ -6,7 +27,9 @@ resources:
     cpu: "1000m"
     memory: "768Mi"
 
+# Cilium Envoy
 envoy:
+  enabled: true
   resources:
     requests:
       cpu: "50m"
@@ -15,7 +38,9 @@ envoy:
       cpu: "500m"
       memory: "256Mi"
 
+# Cilium Operator
 operator:
+  replicas: 1
   resources:
     requests:
       cpu: "50m"
@@ -23,6 +48,3 @@ operator:
     limits:
       cpu: "500m"
       memory: "384Mi"
-
-cni:
-  exclusive: false

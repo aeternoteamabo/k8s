@@ -1,4 +1,20 @@
-# Фрагмент для добавления в исходный конфиг Kind.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+
+name: cilium-lab
+
+networking:
+  ipFamily: ipv4
+  apiServerAddress: "127.0.0.1"
+  disableDefaultCNI: true
+  kubeProxyMode: "none"
+  podSubnet: "10.244.0.0/16"
+  serviceSubnet: "10.96.0.0/16"
+
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.36.4@sha256:099e049362a1526b2db71494e1947aae99bd16290d7c895f2b7ea312e3cbfaed
+
 kubeadmConfigPatches:
   - |
     apiVersion: kubelet.config.k8s.io/v1beta1
